@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We-Konstrukt — De l'idée à la construction complète</title>
+  <meta name="description" content="We-Konstrukt réalise les dessins et plans techniques des bâtiments et accompagne chaque projet jusqu'à la construction complète." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #121212;
+      --panel: #151515;
+      --panel-2: #1c1c1c;
+      --text: #f5f0e6;
+      --muted: #b8ae9b;
+      --gold: #d4af37;
+      --gold-soft: #f0d77a;
+      --border: rgba(212, 175, 55, 0.22);
+      --line: rgba(212, 175, 55, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --text-sm: clamp(.9rem, .85rem + .2vw, 1rem);
+      --text-base: clamp(1rem, .95rem + .2vw, 1.1rem);
+      --text-lg: clamp(1.2rem, 1rem + .7vw, 1.7rem);
+      --text-xl: clamp(1.8rem, 1.3rem + 1.4vw, 2.8rem);
+      --text-2xl: clamp(2.8rem, 1.8rem + 3vw, 5rem);
+      --font-body: "Manrope", sans-serif;
+      --font-display: "Cormorant Garamond", serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at top, rgba(212,175,55,.08), transparent 30%), linear-gradient(180deg, #080808 0%, #101010 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, iframe { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 24px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: rgba(10,10,10,.75); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 82px; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+    .brand { display: flex; align-items: center; gap: var(--space-4); }
+    .brand-mark {
+      width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 14px;
+      display: grid; place-items: center; color: var(--gold);
+      background: linear-gradient(180deg, rgba(212,175,55,.08), rgba(212,175,55,.02));
+    }
+    .brand-text strong { display: block; font-size: 1.15rem; letter-spacing: .08em; color: var(--text); }
+    .brand-text span { display: block; color: var(--muted); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: var(--space-6); color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: .9rem 1.4rem; border-radius: 999px; border: 1px solid var(--border); transition: .25s ease;
+      cursor: pointer;
+    }
+    .btn-gold { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #111; font-weight: 800; border-color: transparent; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(212,175,55,.22); }
+    .btn-dark { color: var(--text); background: rgba(255,255,255,.02); }
+    .hero { padding: 72px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--space-10); align-items: center; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font-size: .78rem; margin-bottom: var(--space-4); display: inline-block; }
+    .hero h1 {
+      font-family: var(--font-display); font-size: var(--text-2xl); line-height: .95; letter-spacing: .03em;
+      text-transform: uppercase; max-width: 10ch; color: var(--text); margin-bottom: var(--space-5);
+    }
+    .hero p { color: var(--muted); max-width: 58ch; margin-bottom: var(--space-6); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    .stat { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-5); }
+    .stat strong { display: block; color: var(--gold); font-size: 1.4rem; margin-bottom: .35rem; }
+    .stat span { color: var(--muted); font-size: .95rem; }
+    .hero-visual {
+      position: relative; background: linear-gradient(180deg, rgba(212,175,55,.07), rgba(255,255,255,.02));
+      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .logo-card { background: #0c0c0c; border-radius: 22px; border: 1px solid rgba(212,175,55,.18); overflow: hidden; }
+    .logo-card img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+    .section { padding: 72px 0; }
+    .section-title { margin-bottom: var(--space-10); max-width: 760px; }
+    .section-title h2 {
+      font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; text-transform: uppercase;
+      letter-spacing: .06em; margin-bottom: var(--space-4); color: var(--text);
+    }
+    .section-title p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.01));
+      border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .5;
+    }
+    .card-number { color: var(--gold); font-family: var(--font-display); font-size: 2rem; margin-bottom: var(--space-3); }
+    .card h3 { color: var(--text); margin-bottom: var(--space-3); font-size: 1.15rem; }
+    .card p { color: var(--muted); }
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-8); align-items: center; }
+    .signature-box {
+      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-8);
+      background: linear-gradient(180deg, rgba(212,175,55,.04), rgba(255,255,255,.015)); box-shadow: var(--shadow);
+    }
+    .signature-box h3 {
+      font-family: var(--font-display); font-size: 2rem; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--gold); margin-bottom: var(--space-4);
+    }
+    .signature-box ul { list-style: none; display: grid; gap: var(--space-4); }
+    .signature-box li { color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .signature-box li::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+      position: absolute; left: 0; top: .6rem; box-shadow: 0 0 16px rgba(212,175,55,.45);
+    }
+    .location-card {
+      max-width: 760px; border: 1px solid rgba(212,175,55,.14); border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)); padding: 18px; box-shadow: var(--shadow);
+    }
+    .location-map-button { width: 100%; background: transparent; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; }
+    .location-map {
+      position: relative; overflow: hidden; border-radius: 26px; height: 300px; background: #1b2330;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .location-map iframe {
+      width: 100%; height: 100%; border: 0; filter: grayscale(25%) contrast(1.05) brightness(.78) saturate(.8); pointer-events: none;
+    }
+    .map-overlay-pin {
+      position: absolute; top: 50%; left: 52%; transform: translate(-50%, -50%);
+      width: 22px; height: 22px; border-radius: 50%; background: #ff4d3d;
+      box-shadow: 0 0 0 6px rgba(255,77,61,.18); display: grid; place-items: center;
+    }
+    .pin-dot { width: 8px; height: 8px; border-radius: 50%; background: white; }
+    .map-overlay-action {
+      position: absolute; right: 18px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%; display: grid;
+      place-items: center; background: rgba(10,10,10,.78); color: white; border: 1px solid rgba(255,255,255,.08);
+      font-size: 1.3rem; backdrop-filter: blur(8px);
+    }
+    .location-info { display: grid; gap: 4px; padding: 18px 6px 8px; }
+    .location-info strong { font-size: clamp(1.3rem, 1.1rem + 1vw, 2rem); color: #f5f0e6; font-weight: 600; }
+    .location-info span { color: #b8ae9b; font-size: .95rem; }
+    .location-apps { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(212,175,55,.12); }
+    .location-app-link {
+      display: flex; align-items: center; min-height: 50px; padding: 0 16px; border-radius: 16px;
+      border: 1px solid rgba(212,175,55,.14); background: rgba(255,255,255,.02); color: #f5f0e6; transition: .2s ease;
+    }
+    .location-app-link:hover { border-color: rgba(212,175,55,.35); background: rgba(212,175,55,.05); }
+    .cta { padding-bottom: 88px; }
+    .cta-box {
+      border: 1px solid var(--border); border-radius: 32px; padding: clamp(24px, 4vw, 48px);
+      background: radial-gradient(circle at top right, rgba(212,175,55,.12), transparent 28%), linear-gradient(180deg, #111, #0d0d0d);
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--space-8); align-items: center; box-shadow: var(--shadow);
+    }
+    .cta-box h2 { font-family: var(--font-display); font-size: var(--text-xl); text-transform: uppercase; letter-spacing: .05em; margin-bottom: var(--space-4); }
+    .cta-box p, .contact-box p { color: var(--muted); }
+    .contact-box { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); background: rgba(255,255,255,.02); }
+    .contact-box p { margin-bottom: var(--space-3); }
+    .contact-box strong { color: var(--gold); }
+    .footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .95rem; }
+    @media (max-width: 980px) {
+      .hero-grid, .split, .cta-box, .grid-3, .hero-stats { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { max-width: 100%; }
+      .nav { min-height: 72px; }
+      .hero, .section { padding: 56px 0; }
+      .location-map { height: 220px; }
+      .location-info strong { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20L12 4L20 20" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 20V13H16V20" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>WE-KONSTRUKT</strong>
+          <span>Plans • Suivi • Construction</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#localisation">Localisation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-gold">Demander une étude</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Nous construisons avant de construire</span>
+        <h1>WE-KONSTRUKT</h1>
+        <p>Nous réalisons les dessins et les plans techniques des bâtiments pour concrétiser l’idée de l’architecte, puis nous accompagnons le projet jusqu’à la construction complète pour garantir que tout soit exécuté comme décidé.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Commencer un projet</a>
+          <a href="#services" class="btn btn-dark">Découvrir nos services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>01</strong><span>Vision architecturale traduite en plans techniques.</span></div>
+          <div class="stat"><strong>02</strong><span>Accompagnement rigoureux pendant le chantier.</span></div>
+          <div class="stat"><strong>03</strong><span>Contrôle du respect des choix validés.</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="logo-card">
+          <img src="WeKonstrukt.jpg" alt="Logo We-Konstrukt noir et or" width="1200" height="844">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Services</span>
+        <h2>Du dessin à la réalisation</h2>
+        <p>We-Konstrukt se positionne comme le lien entre la créativité de l’architecte, la précision technique des plans et la bonne exécution sur le chantier.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><div class="card-number">01</div><h3>Dessins techniques</h3><p>Nous produisons les plans de bâtiment nécessaires pour transformer un concept architectural en documents exploitables sur le terrain.</p></article>
+        <article class="card"><div class="card-number">02</div><h3>Coordination du projet</h3><p>Nous clarifions les étapes, centralisons les décisions et gardons une lecture cohérente du projet durant son évolution.</p></article>
+        <article class="card"><div class="card-number">03</div><h3>Suivi jusqu’à la construction</h3><p>Nous accompagnons la construction complète afin de vérifier que le résultat respecte la vision validée au départ.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="expertise">
+    <div class="container split">
+      <div class="section-title">
+        <span class="eyebrow">Style</span>
+        <h2>Une image de marque premium</h2>
+        <p>Le style noir et or donne une présence plus haut de gamme, plus architecturale et plus professionnelle à la page.</p>
+      </div>
+      <div class="signature-box">
+        <h3>Signature visuelle</h3>
+        <ul>
+          <li>Fond noir profond pour une présence forte.</li>
+          <li>Accents dorés pour le côté luxe et professionnel.</li>
+          <li>Titres en capitales avec une typographie élégante.</li>
+          <li>Blocs sobres, espacés et structurés.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="localisation">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Localisation</span>
+        <h2>Nos bureaux</h2>
+        <p>Retrouvez facilement We-Konstrukt et ouvrez l’itinéraire dans l’application de votre choix.</p>
+      </div>
+      <div class="location-card">
+        <button class="location-map-button" id="openLocationApps" type="button" aria-expanded="false" aria-controls="locationApps">
+          <div class="location-map">
+            <iframe src="https://www.google.com/maps?q=P3014,Arrahma,Maroc&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte de localisation We-Konstrukt"></iframe>
+            <div class="map-overlay-pin" aria-hidden="true"><span class="pin-dot"></span></div>
+            <div class="map-overlay-action" aria-hidden="true">↗</div>
+          </div>
+          <div class="location-info">
+            <strong>P3014, Arrahma, Maroc</strong>
+            <span>Appuyez pour ouvrir l’itinéraire</span>
+          </div>
+        </button>
+        <div class="location-apps" id="locationApps" hidden>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=P3014,Arrahma,Maroc" target="_blank" rel="noopener noreferrer" class="location-app-link">Google Maps</a>
+          <a href="https://waze.com/ul?q=P3014%2C%20Arrahma%2C%20Maroc&navigate=yes" target="_blank" rel="noopener noreferrer" class="location-app-link">Waze</a>
+          <a href="https://maps.apple.com/?daddr=P3014,Arrahma,Maroc&dirflg=d" target="_blank" rel="noopener noreferrer" class="location-app-link">Apple Plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Parlons de votre projet</h2>
+          <p>Confiez à We-Konstrukt la transformation de votre idée architecturale en projet concret, technique et maîtrisé.</p>
+        </div>
+        <div class="contact-box">
+          <p><strong>Email :</strong> we.konstrukt@gmail.com</p>
+          <p><strong>Téléphone :</strong> +212 666-888772</p>
+          <p><strong>Ville :</strong> Casablanca, Maroc</p>
+          <a href="mailto:contact@we-konstrukt.com?subject=Demande%20de%20devis&body=Bonjour%20We-Konstrukt,%0D%0A%0D%0AJe%20souhaite%20obtenir%20des%20informations%20concernant%20mon%20projet.%0D%0A%0D%0AType%20de%20projet%20:%0D%0ALocalisation%20:%0D%0ABudget%20estim%C3%A9%20:%0D%0AD%C3%A9lai%20souhait%C3%A9%20:%0D%0A%0AMerci." class="btn btn-gold">Envoyer une demande</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">© 2026 We-Konstrukt — Nous construisons avant de construire.</div>
+  </footer>
+
+  <script>
+    const openLocationApps = document.getElementById('openLocationApps');
+    const locationApps = document.getElementById('locationApps');
+
+    openLocationApps.addEventListener('click', () => {
+      const isHidden = locationApps.hasAttribute('hidden');
+      if (isHidden) {
+        locationApps.removeAttribute('hidden');
+        openLocationApps.setAttribute('aria-expanded', 'true');
+      } else {
+        locationApps.setAttribute('hidden', '');
+        openLocationApps.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
